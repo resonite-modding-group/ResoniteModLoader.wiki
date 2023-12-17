@@ -9,7 +9,7 @@ Operations provided:
 
 Behind the scenes, configs are saved to a `rml_config` folder in the Resonite install directory. The `rml_config` folder contains JSON files, named after each mod dll that defines a config. End users and mod developers do not need to interact with this JSON directly. Mod developers should use the API exposed by ResoniteModLoader. End users should use interfaces exposed by configuration management mods.
 
-## Overview
+# Overview
 
 - Mods may define a configuration
 - Configuration items must be declared alongside the mod itself. You cannot change your configuration schema at runtime.
@@ -19,7 +19,7 @@ Behind the scenes, configs are saved to a `rml_config` folder in the Resonite in
 - Reading/writing configuration values is done in-memory and is extremely cheap.
 - Saving configuration to disk is more expensive but is done infrequently.
 
-## Working With Your Mod's Configuration
+# Working With Your Mod's Configuration
 
 A simple example is below:
 
@@ -57,7 +57,7 @@ public class ConfigurationExampleMod : ResoniteMod {
 }
 ```
 
-### Defining a Configuration
+## Defining a Configuration
 
 To define a configuration simply have at least one `ModConfigurationKey` field with the `[AutoRegisterConfigKey]` attribute applied.
 
@@ -74,11 +74,11 @@ public override void DefineConfiguration(ModConfigurationDefinitionBuilder build
 
 This `ModConfigurationDefinitionBuilder` allows you to change the default version and autosave values. [Version](#configuration-version) and [AutoSave](#saving-the-configuration) will be discussed in separate sections..
 
-#### Configuration Version
+### Configuration Version
 
 You may optionally specify a version for your configuration. This is separate from your mod's version. By default, the version will be 1.0.0. The version should be a [semantic version][semver]—in summary the major version should be bumped for hard breaking changes, and the minor version should be bumped if you break backwards compatibility. ResoniteModLoader uses this version number to check the saved configuration against your definition and ensure they are compatible.
 
-#### Configuration Keys
+### Configuration Keys
 
 Configuration keys define the values your mod's config can store. The relevant class is `ModConfigurationKey<T>`, which has the following constructor:
 
@@ -94,13 +94,13 @@ public ModConfigurationKey(string name, string description, Func<T> computeDefau
 | internalAccessOnly | If true, only the owning mod should have access to this config item. Note that this is *not* enforced by ResoniteModLoader itself. | `false` |
 | valueValidator | A custom function that (if present) checks if a value is valid for this configuration item | `null` |
 
-### Saving the Configuration
+## Saving the Configuration
 
 Configurations should be saved to disk by calling the `ModConfiguration.Save()` method. If you don't call `ModConfiguration.Save()`, your changes will still be available in memory. This allows multiple changes to be batched before you write them all to disk at once. Saving to disk is a relatively expensive operation and should not be performed at high frequency.
 
 ResoniteModLoader will automatically call `Save()` for you when the game is shutting down. This will not occur if Resonite crashes, so to avoid data loss you should manually call `Save()` when appropriate. If you'd like to opt out of this autosave-on-shutdown functionality, use the `ModConfigurationDefinitionBuilder` discussed in the [Defining a Configuration](#defining-a-configuration) section.
 
-### Getting the Configuration
+## Getting the Configuration
 
 To get the configuration, call `ResoniteModBase.GetConfiguration()`. Some notes:
 
@@ -110,7 +110,7 @@ To get the configuration, call `ResoniteModBase.GetConfiguration()`. Some notes:
 - Other mods may modify the `ModConfiguration` instance you are working with.
 - A `ModConfiguration.TryGetValue()` call will always return the current value for that config item. If you need notice that someone else has changed one of your configs, there are events you can subscribe to. However, the `ModConfiguration.GetValue()` and `TryGetValue()` API is very inexpensive so it is fine to poll.
 
-### Events
+## Events
 
 The `ModConfiguration` class provides two events you can subscribe to:
 
@@ -143,7 +143,7 @@ For individual `ModConfigurationKey`s there is also an `OnChanged` Event for whe
 ```csharp
 ExampleConfigKey.OnChanged += (value) => { Msg($"Key set to {value}"); }
 ```
-### Handling Incompatible Configuration Versions
+## Handling Incompatible Configuration Versions
 
 You may optionally override a `HandleIncompatibleConfigurationVersions()` function in your ResoniteMod to define how incompatible versions are handled. You have two options:
 
@@ -169,7 +169,7 @@ public override IncompatibleConfigurationHandlingOption HandleIncompatibleConfig
 }
 ```
 
-### Breaking Changes in Configuration Definition
+## Breaking Changes in Configuration Definition
 
 There are two cases to consider:
 
@@ -190,7 +190,7 @@ There are two cases to consider:
 <sup>\* ResoniteModLoader is compatible, but the old version of your mod's code may not be</sup>  
 <sup>\*\* Assuming the new version of your mod properly accounts for reading old configs</sup>
 
-## Working With Other Mods' Configurations
+# Working With Other Mods' Configurations
 
 An example of enumerating all configs:
 
