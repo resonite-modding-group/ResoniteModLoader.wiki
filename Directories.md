@@ -38,6 +38,14 @@ If you've installed Resonite to a non-default location then finding the path is 
 | Temporary Directory | `$HOME/.local/share/Steam/steamapps/compatdata/2519830/pfx/drive_c/users/steamuser/Temp/Yellow Dog Man Studios/Resonite` |
 | Cache Directory | `$HOME/.local/share/Steam/steamapps/compatdata/2519830/pfx/drive_c/users/steamuser/Temp/Yellow Dog Man Studios/Resonite/Cache` |
 
+# Mod Loader Specific
+
+| Directory | Description |
+| --------- |------------ |
+| `/rml_config` | Mod configs will be generated and stored here |
+| `/rml_libs` | Any non-mod libraries used by mods |
+| `/rml_mods` | All mods will be loaded from here |
+
 # Storage Notes
 
 - The actual Resonite install should be less than 1GB, but the log files can in certain cases be very large.
