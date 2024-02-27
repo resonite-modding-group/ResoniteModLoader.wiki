@@ -9,3 +9,5 @@ Adding ResoniteModLoader to your launch arguments is required for the mod loader
 4. Enter in `-LoadAssembly Libraries/ResoniteModLoader.dll`
  - Surrounding the path here with quotation marks `" "` is optional if the relative path is used and doesn't contain spaces
  - If the mod loader is in another location, you will need to use an absolute path surrounded by quotation marks
+
+Additional options for what can be used here can be found on the Resonite wiki page for [Command Line Arguments](https://wiki.resonite.com/Command_Line_Arguments).

@@ -3,11 +3,13 @@ If you've installed Resonite to a non-default location then finding the path is 
 | Directory | Description |
 | --------- |------------ |
 | Resonite Install Directory | Contains the game install itself, the `Logs` directory, and the `Libraries` directory |
-| Log Directory | A `Logs` directory within the Resonite Install Directory. Contains the main game logs. |
-| Libraries Directory | A `Libraries` directory within the Resonite Install Directory. Plugins dlls go here. |
+| Log Directory | The `Logs` directory within the Resonite Install Directory. Contains the main game logs. |
+| Libraries Directory | A `Libraries` directory within the Resonite Install Directory. Plugin dll files go here. This folder can be created if it is missing.|
 | Data Directory | Contains the local db, Unity's player.log, and local assets directory. Location can be changed with `-DataPath <path>` argument. |
 | Temporary Directory | Contains crash logs and the cache |
 | Cache Directory | Contains cached remote assets. Located inside the Temporary Directory by default. Location can be changed with `-CachePath <path>` argument. |
+
+Additional info can be found on the [Log Files](https://wiki.resonite.com/Log_Files) page on resonite's wiki.
 
 # Windows
 
