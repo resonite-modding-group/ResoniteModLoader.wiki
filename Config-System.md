@@ -7,7 +7,7 @@ Operations provided:
 - Enumerating mods
 - Saving a config to disk
 
-Behind the scenes, configs are saved to a `rml_config` folder in the Resonite install directory. The `rml_config` folder contains JSON files, named after each mod dll that defines a config. End users and mod developers do not need to interact with this JSON directly. Mod developers should use the API exposed by ResoniteModLoader. End users should use interfaces exposed by configuration management mods.
+Behind the scenes, configs are saved to a `rml_config` folder in the Resonite install directory. The `rml_config` folder contains JSON files, named after each mod dll that defines a config. End users and mod developers do not need to interact with this JSON directly. Mod developers should use the API exposed by ResoniteModLoader. End users should use interfaces exposed by configuration management mods but may also directly edit the configs when the game is not running.
 
 # Overview
 
@@ -43,7 +43,7 @@ public class ConfigurationExampleMod : ResoniteMod {
     private static ModConfiguration Config; //This holds your mods' ModConfiguration
 
     public override void OnEngineInit() {
-        Config = GetConfiguration(); //Get this mods' current ModConfiguration
+        Config = GetConfiguration(); //Get the current ModConfiguration for this mod
         int countValue = default(int);
         if (Config.TryGetValue(KEY_COUNT, out countValue)) {
             int oldValue = countValue++;
@@ -56,13 +56,18 @@ public class ConfigurationExampleMod : ResoniteMod {
     }
 }
 ```
+This example uses language features from C# 10. To use it, you will need to update the `LangVersion` in the `.csproj` file that was created for your project. To do so, edit your project file and set `LangVersion` to `10.0` or later. Refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/configure-language-version#edit-the-project-file) for available versions.
+
 
 ## Defining a Configuration
 
-To define a configuration simply have at least one `ModConfigurationKey` field with the `[AutoRegisterConfigKey]` attribute applied.
+To define a configuration simply have at least one `ModConfigurationKey<T>` where `T` is the type of config then add the `[AutoRegisterConfigKey]` attribute above the config.
+```csharp
+    [AutoRegisterConfigKey]
+    private static readonly ModConfigurationKey<bool> exampleOption = new ModConfigurationKey<bool>("exampleOption", "Enables the example option", () => true);
+```
 
 If you need more options, implement the optional `DefineConfiguration` method in your mod. Here's an example:
-
 ```csharp
 // this override lets us change optional settings in our configuration definition
 public override void DefineConfiguration(ModConfigurationDefinitionBuilder builder) {
@@ -145,11 +150,11 @@ ExampleConfigKey.OnChanged += (value) => { Msg($"Key set to {value}"); }
 ```
 ## Handling Incompatible Configuration Versions
 
-You may optionally override a `HandleIncompatibleConfigurationVersions()` function in your ResoniteMod to define how incompatible versions are handled. You have two options:
+You may optionally override a `HandleIncompatibleConfigurationVersions()` function in your ResoniteMod to define how incompatible versions are handled. You have a few options:
 
 - `IncompatibleConfigurationHandlingOption.ERROR`: Fail to read the config, and block saving over the config on disk.
 - `IncompatibleConfigurationHandlingOption.CLOBBER`: Destroy the saved config and start over from scratch.
-- `IncompatibleConfigurationHandlingOption.FORCE_LOAD`: Ignore the version number and load the config anyways. This may throw exceptions and break your mod.
+- `IncompatibleConfigurationHandlingOption.FORCELOAD`: Ignore the version number and load the config anyways. This may throw exceptions and break your mod.
 
 If you do not override `HandleIncompatibleConfigurationVersions()`, the default is to return `ERROR` on all incompatibilities. `HandleIncompatibleConfigurationVersions()` is only called for configs that are detected to be incompatible under [semantic versioning][semver].
 
