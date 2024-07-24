@@ -28,7 +28,7 @@ Additional info can be found on the [Log Files](https://wiki.resonite.com/Log_Fi
 | Resonite Install Directory (Alt) | `$HOME/.local/share/Steam/steamapps/common/Resonite` |
 | Data Directory | `$HOME/.config/unity3d/Yellow Dog Man Studios/Resonite` |
 | Temporary Directory | `/tmp/Yellow Dog Man Studios/Resonite` |
-| Cache Directory | `/tmp/Yellow Dog Man Studios/Resonite/Cache` |
+| Cache Directory | `/tmp/Yellow Dog Man Studios/Resonite/Cache`, `/home/user/.cache/Resonite/Cache/` |
 
 # Linux Proton/Wine
 
@@ -38,7 +38,7 @@ Additional info can be found on the [Log Files](https://wiki.resonite.com/Log_Fi
 | Resonite Install Directory (Alt) | `$HOME/.local/share/Steam/steamapps/common/Resonite` |
 | Data Directory | `$HOME/.local/share/Steam/steamapps/compatdata/2519830/pfx/drive_c/users/steamuser/AppData/LocalLow/Yellow Dog Man Studios/Resonite` |
 | Temporary Directory | `$HOME/.local/share/Steam/steamapps/compatdata/2519830/pfx/drive_c/users/steamuser/Temp/Yellow Dog Man Studios/Resonite` |
-| Cache Directory | `$HOME/.local/share/Steam/steamapps/compatdata/2519830/pfx/drive_c/users/steamuser/Temp/Yellow Dog Man Studios/Resonite/Cache` |
+| Cache Directory | `$HOME/.local/share/Steam/steamapps/compatdata/2519830/pfx/drive_c/users/steamuser/Temp/Yellow Dog Man Studios/Resonite/Cache`, `/home/user/.steam/steam/steamapps/compatdata/2519830/pfx/drive_c/users/steamuser/Temp/Yellow Dog Man Studios/Resonite/Cache/` |
 
 # Mod Loader Specific
 
