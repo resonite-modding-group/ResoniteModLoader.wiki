@@ -136,6 +136,10 @@ Add the following into your `.csproj` file.
 
 ### C# Feature not available
 If you have a compiler error mentioning a specific feature is not available in the current C# language, you will need to update your project to use a newer `LangVersion`. To do so, edit your project file and set `LangVersion` to the version specified or later. Refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/configure-language-version#edit-the-project-file) for available versions.
+Add or change the following in your `.csproj` file. Ensure you only have one entry for this.
+```csharp
+<LangVersion>10.0</LangVersion>
+```
 
 Example error:
 ```log
