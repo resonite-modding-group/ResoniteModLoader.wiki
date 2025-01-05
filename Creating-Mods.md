@@ -55,7 +55,7 @@ Harmony docs on [patching using annotations](https://harmony.pardeike.net/articl
 
 ### RunPostInit
 
-If you rely on another mod or some of the other FrooxEngine systems to be done initializing before doing something, move the dependant code to load later after all the mods have had a chance to start. This is done with `Engine.Current.RunPostInit` added in your `OnEngineInit()`, here are 2 examples.
+If you rely on another mod or some of the other FrooxEngine systems to be done initializing before doing something, move the dependent code to load later after all the mods have had a chance to start. This is done with `Engine.Current.RunPostInit` added in your `OnEngineInit()`, here are 2 examples.
 
 ```csharp
 Engine.Current.RunPostInit(FunctionToCall);
@@ -68,6 +68,7 @@ Engine.Current.RunPostInit(() => {
     AnotherFunctionToCall();
 });
 ```
+Can explore `Engine.Current` and `Engine.Current.WorldManager` for a decent couple more events.
 
 ## Mod Configuration
 
