@@ -3,9 +3,18 @@ If you have some level of familiarity with C#, getting started making mods shoul
 ## Basic Visual Studio setup
 
 1. Make a new .NET library against .NET version 4.7.2.
-2. Add ResoniteModLoader.dll as a reference and optionally HarmonyLib (0harmony.dll)
+2. Add `ResoniteModLoader.dll` as a reference and optionally HarmonyLib (`0harmony.dll`)
 3. Remove the reference to `System.Net.Http` if it was added automatically as it will make the compiler angry
 4. Add references to Resonite libraries as needed from `\Resonite\Resonite_Data\Managed`
+Most likely will want FrooxEngine and Elements.Core
+```xml
+<Reference Include="FrooxEngine">
+	<HintPath>$(ResonitePath)Resonite_Data\Managed\FrooxEngine.dll</HintPath>
+	<Private>False</Private>
+</Reference>
+```
+
+Alternatively download/fork the [ExampleMod](https://github.com/resonite-modding-group/ExampleMod) project to serve as a starting point.
 
 ## Decompilers
 
