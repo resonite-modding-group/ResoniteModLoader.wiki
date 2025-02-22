@@ -130,9 +130,8 @@ public class ExampleMod : ResoniteMod {
         }
     }
 }
-
 ```
-
+Alternatively use the [ExampleMod](https://github.com/resonite-modding-group/ExampleMod) repo as a template to start from.
 
 ## Common Errors
 
