@@ -155,12 +155,12 @@ Example error:
 Error   CS8773  Feature 'file-scoped namespace' is not available in C# 7.3. Please use language version 10.0 or greater.
 ```
 
-### Reference Invalid or unsupported in ExampleMod
+### Reference invalid or unsupported in ExampleMod
 When using the [ExampleMod](https://github.com/resonite-modding-group/ExampleMod) Project, you may get an error `The reference is invalid or unsupported` when trying to add a reference to ResoniteModLoader, Harmony, or FrooxEngine. This occurs because the ExampleMod project already has references setup for these files.
 
 ![9ec2e5700c](https://github.com/user-attachments/assets/100e640a-e55a-4f38-b9c5-a00177c6e726)
 
-To resolve this, edit your `.csproj` file and add the path where your game is installed as one of the paths for `ResonitePath`. This will be added after the other conditional paths defined in [ExampleMod.csproj](https://github.com/resonite-modding-group/ExampleMod/blob/6d542ec32c3822cd474466cdb452e43fb0cafb6d/ExampleMod/ExampleMod.csproj#L20). Here is an example for Resonite being installed in a SteamLibrary on another drive.
+To resolve this, edit your `.csproj` file and add the path where your game is installed as one of the paths for `ResonitePath`. This will be added after the other conditional paths defined in [ExampleMod.csproj](https://github.com/resonite-modding-group/ExampleMod/blob/6d542ec32c3822cd474466cdb452e43fb0cafb6d/ExampleMod/ExampleMod.csproj#L20). Here is an example path where Resonite is installed in a SteamLibrary on another drive.
 
 `<ResonitePath Condition="Exists('R:\SteamLibrary\steamapps\common\Resonite\')">R:\SteamLibrary\steamapps\common\Resonite\</ResonitePath>`
 
