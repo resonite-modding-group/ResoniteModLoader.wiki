@@ -1,0 +1,1 @@
+In progress rewriting, for now reference https://github.com/resonite-modding-group/ResoniteModLoader/blob/main/doc/troubleshooting.md
