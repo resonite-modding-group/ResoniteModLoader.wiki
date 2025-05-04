@@ -6,7 +6,7 @@ If you have some level of familiarity with C#, getting started making mods shoul
 2. Add `ResoniteModLoader.dll` as a reference and optionally HarmonyLib (`0harmony.dll`)
 3. Remove the reference to `System.Net.Http` if it was added automatically as it will make the compiler angry
 4. Add references to Resonite libraries as needed from `\Resonite\Resonite_Data\Managed`
-Most likely will want FrooxEngine and Elements.Core
+Most likely will want to add references to FrooxEngine and Elements.Core
 ```xml
 <Reference Include="FrooxEngine">
 	<HintPath>$(ResonitePath)Resonite_Data\Managed\FrooxEngine.dll</HintPath>
@@ -14,11 +14,11 @@ Most likely will want FrooxEngine and Elements.Core
 </Reference>
 ```
 
-Alternatively download/fork the [ExampleMod](https://github.com/resonite-modding-group/ExampleMod) project to serve as a starting point.
+Alternatively download or fork the [ExampleMod](https://github.com/resonite-modding-group/ExampleMod) project to serve as a starting point.
 
 ## Decompilers
 
-You'll likely want to grab a decompiler if you don't have one already to take a look at existing code. Here are a few popular options:
+You'll likely want to grab a C# de-compiler if you don't have one already to take a look at code within the game. Here are a few popular options:
 
 [DnSpyEx](https://github.com/dnSpyEx/dnSpy),
 [dotPeek](https://www.jetbrains.com/decompiler/),
@@ -77,7 +77,7 @@ Engine.Current.RunPostInit(() => {
     AnotherFunctionToCall();
 });
 ```
-Can explore `Engine.Current` and `Engine.Current.WorldManager` for a decent couple more events.
+You can explore `Engine.Current` and `Engine.Current.WorldManager` for a decent couple more events.
 
 ## Mod Configuration
 
