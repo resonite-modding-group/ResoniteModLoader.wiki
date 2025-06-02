@@ -109,13 +109,6 @@ public class ExampleMod : ResoniteMod {
         Config.Save(true); //If you'd like to save the default config values to file
         Harmony harmony = new Harmony("com.example.ExampleMod"); //typically a reverse domain name is used here (https://en.wikipedia.org/wiki/Reverse_domain_name_notation)
         harmony.PatchAll(); // do whatever LibHarmony patching you need, this will patch all [HarmonyPatch()] instances
-
-        //Various log methods provided by the mod loader, below is an example of how they will look
-        //3:14:42 AM.069 ( -1 FPS)  [INFO] [ResoniteModLoader/ExampleMod] a regular log
-        Debug("a debug log");
-        Msg("a regular log");
-        Warn("a warn log");
-        Error("an error log");
     }
 
     //Example of how a HarmonyPatch can be formatted, Note that the following isn't a real patch and will not compile.
@@ -126,12 +119,39 @@ public class ExampleMod : ResoniteMod {
             if(!Config.GetValue(enabled)) {//Use Config.GetValue() to use the ModConfigurationKey defined earlier
                 return; //In this example if the mod is not enabled, we'll just return before doing anything
             }
+            Msg("A message that shows only when the mod is enabled");
             //Do stuff after everything in the original MethodName has run.
         }
     }
 }
 ```
 Alternatively use the [ExampleMod](https://github.com/resonite-modding-group/ExampleMod) repo as a template to start from.
+
+## Logging
+
+Several logging methods are provided by the mod loader and logs will be placed into Resonite's main [Log Files](https://wiki.resonite.com/Log_Files).
+
+Informational messages, should be kept to status and information, if you need to alert the user of something use Warn or Error logs instead.
+```cs
+Msg("A regular log entry")
+```
+
+Warning messages for potential issues that aren't necessarily errors or preventing the game from continuing.
+```cs
+Warn("A warning entry")
+```
+
+Error messages for something that may cause breakage or lack of function entirely.
+```cs
+Error("an error log");
+```
+
+When running the modloader in debug mode, `Debug("Message")` can also be used for more verbose messages to assist in diagnosing issues in a mod. These will be ignored and not write to the log otherwise
+
+All log types will create messages that look similar to this one for easy identification within the log file
+```log
+3:14:42 AM.418 (144 FPS)  [INFO] [ResoniteModLoader/ExampleMod] A regular log entry
+```
 
 ## Common Errors
 
