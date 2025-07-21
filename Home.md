@@ -9,4 +9,4 @@ This wiki serves as a guide to installing and creating mods for Resonite.
 
 ## Submitting to the Mod Manifest
 
-After you have created a mod, you should take a look at getting it listed on the [Mod Manifest](https://github.com/resonite-modding-group/resonite-mod-manifest/).
+After you have created a mod, you should take a look at getting it listed on the [Mod Manifest](https://github.com/resonite-modding-group/resonite-mod-manifest/). Adding mods to the manifest allow for easier discovery of your mod as well as convenient updates provided by mod management tools.
