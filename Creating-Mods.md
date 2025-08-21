@@ -2,14 +2,14 @@ If you have some level of familiarity with C#, getting started making mods shoul
 
 ## Basic Visual Studio setup
 
-1. Make a new .NET library against .NET version 4.7.2.
-2. Add `ResoniteModLoader.dll` as a reference and optionally HarmonyLib (`0harmony.dll`)
-3. Remove the reference to `System.Net.Http` if it was added automatically as it will make the compiler angry
-4. Add references to Resonite libraries as needed from `\Resonite\Resonite_Data\Managed`
+1. Make a new .NET class library against `.NET 9.0`.
+2. Add `ResoniteModLoader.dll` as a reference and optionally HarmonyLib (`0Harmony.dll`)
+3. Add references to Resonite libraries as needed from the Resonite install folder `C:\Program Files (x86)\Steam\steamapps\common\Resonite\`
+
 Most likely will want to add references to FrooxEngine and Elements.Core
 ```xml
 <Reference Include="FrooxEngine">
-	<HintPath>$(ResonitePath)Resonite_Data\Managed\FrooxEngine.dll</HintPath>
+	<HintPath>$(ResonitePath)FrooxEngine.dll</HintPath>
 	<Private>False</Private>
 </Reference>
 ```
@@ -176,7 +176,7 @@ Error   CS8773  Feature 'file-scoped namespace' is not available in C# 7.3. Plea
 ```
 
 ### Reference invalid or unsupported in ExampleMod
-When using the [ExampleMod](https://github.com/resonite-modding-group/ExampleMod) Project, you may get an error `The reference is invalid or unsupported` when trying to add a reference to ResoniteModLoader, Harmony, or FrooxEngine. This occurs because the ExampleMod project already has references setup for these files.
+When using the [ExampleMod](https://github.com/resonite-modding-group/ExampleMod) Project, you may get an error `The reference is invalid or unsupported` when trying to add a reference to ResoniteModLoader, Harmony, or FrooxEngine. This occurs because the your project already has references setup for these files, if you are using the ExampleMod, you'll need to update those in the csproj.
 
 ![9ec2e5700c](https://github.com/user-attachments/assets/100e640a-e55a-4f38-b9c5-a00177c6e726)
 
