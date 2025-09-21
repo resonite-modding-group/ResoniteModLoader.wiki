@@ -1,4 +1,13 @@
-If you have some level of familiarity with C#, getting started making mods should not be too difficult.
+If you have some level of familiarity with C#, getting started making mods should not be too difficult. All that is needed is the .NET 9.0 SDK and some form of IDE is strongly recommended. This guide assumes you already have Resonite and ResoniteModLoader installed.
+
+## Download .NET SDK
+Grab the .NET 9.0 SDK from here https://dotnet.microsoft.com/en-us/download, this is required for compiling your mod.
+
+## Install an IDE
+- [Visual Studio](https://visualstudio.microsoft.com/vs/community/)
+- [Visual Studio Code](https://code.visualstudio.com/)
+- [Rider](https://www.jetbrains.com/rider/)
+- Technically you can use any text editor as well but will need to rely much more on extensions for features and a terminal for building.
 
 ## Basic Visual Studio setup
 
