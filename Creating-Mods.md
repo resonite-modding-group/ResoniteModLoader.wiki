@@ -27,11 +27,12 @@ Alternatively download or fork the [ExampleMod](https://github.com/resonite-modd
 
 ## Decompilers
 
-You'll likely want to grab a C# de-compiler if you don't have one already to take a look at code within the game. Here are a few popular options:
+You'll likely want to grab a C# de-compiler to explore the code within the game. Here are a few popular options:
 
-[DnSpyEx](https://github.com/dnSpyEx/dnSpy),
-[dotPeek](https://www.jetbrains.com/decompiler/),
-[ILSpy](https://github.com/icsharpcode/ILSpy)
+- [DnSpyEx](https://github.com/dnSpyEx/dnSpy)
+- [dotPeek](https://www.jetbrains.com/decompiler/)
+- [ILSpy](https://github.com/icsharpcode/ILSpy)
+  - [ILSpyCmd](https://github.com/icsharpcode/ILSpy/tree/master/ICSharpCode.ILSpyCmd) Command line option, useful for tooling
 
 ## Hooks
 
