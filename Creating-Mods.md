@@ -36,9 +36,9 @@ You'll likely want to grab a C# de-compiler to explore the code within the game.
 
 ## Hooks
 
-### `OnEngineInit()`
+### OnEngineInit
 
-Called once per mod during FrooxEngine initialization. This is where you will set up and apply any harmony patches or setup anything your mod will need.
+Called once per mod during FrooxEngine initialization. This is where you will likely want to apply any harmony patches or setup anything your mod will need.
 
 Happens **before** `OnEngineInit()`
 
@@ -61,7 +61,7 @@ Here is a typical usage:
     public override void OnEngineInit() {
     	//If you don't need any configs, these 2 can be left out
         Config = GetConfiguration(); //Get the current ModConfiguration for this mod.
-        Config.Save(true); //If you'd like to save the default config values to file, otherwise you can omit this
+        Config.Save(true); //If you'd like to save the default config values to file, otherwise you can omit this and settings will only be saved if needed.
 
         Harmony harmony = new Harmony("com.example.ExampleMod"); //this is your instance of harmony, all your patches should be applied using this.
         //typically a reverse domain name is used here (https://en.wikipedia.org/wiki/Reverse_domain_name_notation)
@@ -74,7 +74,7 @@ Harmony docs on [patching using annotations](https://harmony.pardeike.net/articl
 
 ### RunPostInit
 
-If you rely on another mod or some of the other FrooxEngine systems to be done initializing before doing something, move the dependent code to load later after all the mods have had a chance to start. This is done with `Engine.Current.RunPostInit` added in your `OnEngineInit()`, here are 2 examples.
+If you rely on another mod or some of the other FrooxEngine systems to be done initializing before doing something, move the dependent code to load later after all the mods have had a chance to start. This can be done with `Engine.Current.RunPostInit` added in your `OnEngineInit()`, here are 2 examples.
 
 ```csharp
 Engine.Current.RunPostInit(FunctionToCall);
@@ -86,6 +86,24 @@ Engine.Current.RunPostInit(() => {
     FunctionToCall();
     AnotherFunctionToCall();
 });
+```
+
+### OnReady
+Runs just after `RunPostInit` when the engine reports it is ready `ℹ️6:48:41 AM.716 (FPS: 0):	Engine Ready!`
+
+```csharp
+Engine.Current.OnReady += () => {
+	Msg("OnReady");
+};
+```
+
+### OnShutdown
+Game is shutting down, called after mod loader configs are saved. This is where you should cleanly shutdown and dispose created systems.
+
+```csharp
+Engine.Current.OnShutdown += () => {
+	Msg("OnShutdown");
+};
 ```
 You can explore `Engine.Current` and `Engine.Current.WorldManager` for a decent couple more events.
 
