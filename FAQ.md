@@ -38,7 +38,7 @@ Yes, so long as Resonite's Guidelines are followed.
 
 Mods are not sandboxed in any way. In other words, they run with the same level of privilege as Resonite itself. A poorly written mod could cause performance or stability issues. A maliciously designed mod could give a malicious actor a dangerous level of control over your computer. **Make sure you only use mods from sources you trust.**
 
-The [mod manifest](https://github.com/resonite-modding-group/resonite-mod-manifest) contains mods that have been manually audited by de-compilation to ensure that they are not malicious or obviously evil. While this process isn't 100% foolproof, the mods on this list are significantly more trustworthy than an unvetted DLL. Tools like [Resolute](https://github.com/Gawdl3y/Resolute) pull from this source to provide safe updates to your mods.
+The [mod manifest](https://github.com/resonite-modding-group/resonite-mod-manifest) contains mods that have been manually audited by de-compilation to ensure that they are not malicious or obviously evil. While this process isn't 100% foolproof, the mods on this list are significantly more trustworthy than an unvetted DLL. This also helps set a baseline on what to expect a mod to do and not do as all entries follow the [submission guidlines](https://github.com/resonite-modding-group/resonite-mod-manifest/wiki/Submission-Guidelines). Tools like [Resolute](https://github.com/Gawdl3y/Resolute) pull from this source to provide safe updates to your mods.
 
 If you aren't sure if you can trust a mod and you have some level of ability to read code, you can look at its source code. If the source code is unavailable or you suspect it may differ from the contents of the .dll file, you can inspect the mod with a [C# decompiler](https://www.google.com/search?q=c%23+decompiler). Things to be particularly wary of include:
 
@@ -57,9 +57,10 @@ Yes, **however** other mod loaders may conflict with the LibHarmony that is prov
 ## Why are you using a custom mod loader for Resonite?
 
 1. Resonite Plugins are the officially supported means to extend functionality of the game, we can expect them to continue working with relatively little change, if any, to the modloader itself even through major engine changes, as example when Resonite's 'splittening' update occurred, the update required to the mod loader was relatively simple despite a large architectural change on Resonite's side.
-2. Some other mod loaders may do unnecessary additional steps to load mods while we already have an intended 'entry point' from the plugin system.
-3. Other mod loaders may be designed for specifically Unity games. While Resonite uses Unity for rendering, it isn't your typical Unity game, in fact the large majority of the game is not in unity at all.
-4. It affords us some extra flexibility to change the modloader directly as we see fit instead of needing an additional layer on another modloader to change what it is doing.
+2. Using the plugin system, we can receive official support in resolving issues on the resonite side of things, including engine changes to improve the plugin system.
+3. Other mod loaders may do unnecessary additional steps to load mods while we already have an intended 'entry point' from the plugin system.
+4. Other mod loaders may be designed for specifically Unity games. While Resonite uses Unity for rendering, it isn't your typical Unity game, in fact the large majority of the game is not in unity at all.
+5. It allows us extra flexibility to change the modloader directly as we see fit instead of needing an additional layer on another modloader to change what it is doing.
 
 ## As a content creator, when is a mod the right solution?
 
