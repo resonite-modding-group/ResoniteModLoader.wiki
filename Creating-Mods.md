@@ -1,7 +1,7 @@
-If you have some level of familiarity with C#, getting started making mods should not be too difficult. All that is needed is the .NET 9.0 SDK and some form of IDE is strongly recommended. This guide assumes you already have Resonite and ResoniteModLoader installed.
+If you have some level of familiarity with C#, getting started making mods should not be too difficult. All that is needed is the .NET 10.0 SDK and some form of IDE is strongly recommended. This guide assumes you already have Resonite and ResoniteModLoader installed.
 
 ## Download .NET SDK
-Grab the .NET 9.0 SDK from here https://dotnet.microsoft.com/en-us/download, this is required for compiling your mod.
+Grab the .NET 10.0 SDK from here https://dotnet.microsoft.com/en-us/download, this is required for compiling your mod.
 
 ## Install an IDE
 - [Visual Studio](https://visualstudio.microsoft.com/vs/community/)
@@ -11,11 +11,11 @@ Grab the .NET 9.0 SDK from here https://dotnet.microsoft.com/en-us/download, thi
 
 ## Basic Visual Studio setup
 
-1. Make a new .NET class library against `.NET 9.0`.
+1. Make a new .NET class library against `.NET 10.0`.
 2. Add `ResoniteModLoader.dll` as a reference and optionally HarmonyLib (`0Harmony.dll`)
 3. Add references to Resonite libraries as needed from the Resonite install folder `C:\Program Files (x86)\Steam\steamapps\common\Resonite\`
 
-Most likely will want to add references to FrooxEngine and Elements.Core
+Most likely you will want to add references to FrooxEngine and Elements.Core
 ```xml
 <Reference Include="FrooxEngine">
 	<HintPath>$(ResonitePath)FrooxEngine.dll</HintPath>
@@ -195,7 +195,7 @@ Add the following into your `.csproj` file.
 If you have a compiler error mentioning a specific feature is not available in the current C# language, you will need to update your project to use a newer `LangVersion`. To do so, edit your project file and set `LangVersion` to the version specified or later. Refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/configure-language-version#edit-the-project-file) for available versions.
 Add or change the following in your `.csproj` file. Ensure you only have one entry for this.
 ```csharp
-<LangVersion>10.0</LangVersion>
+<LangVersion>14.0</LangVersion>
 ```
 
 Example error:
