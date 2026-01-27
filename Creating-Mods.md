@@ -122,9 +122,10 @@ using System.Reflection;
 namespace ExampleMod;
 
 public class ExampleMod : ResoniteMod {
-    public override string Name => "ExampleMod";
-    public override string Author => "YourNameHere";
-    public override string Version => "1.0.0"; //Version of the mod, should match the AssemblyVersion
+    internal const string VERSION_CONSTANT = "1.0.0"; // Version of the mod
+    public override string Name => "ExampleMod"; // Your mods name
+    public override string Author => "YourNameHere"; // Your name
+    public override string Version => VERSION_CONSTANT;
     public override string Link => "https://github.com/YourNameHere/ExampleMod"; // Optional link to a repo where this mod would be located
 
     [AutoRegisterConfigKey]
