@@ -7,18 +7,25 @@ Grab the .NET 10.0 SDK from here https://dotnet.microsoft.com/en-us/download, th
 - [Visual Studio](https://visualstudio.microsoft.com/vs/community/)
 - [Visual Studio Code](https://code.visualstudio.com/)
 - [Rider](https://www.jetbrains.com/rider/)
-- Technically you can use any text editor as well but will need to rely much more on extensions for features and a terminal for building.
+- Technically, you can use any text editor as well but will need to rely much more on extensions for features and a terminal for building.
 
 ## Basic Visual Studio setup
 
 1. Make a new .NET class library against `.NET 10.0`.
-2. Add `ResoniteModLoader.dll` as a reference and optionally HarmonyLib (`0Harmony.dll`)
-3. Add references to Resonite libraries as needed from the Resonite install folder `C:\Program Files (x86)\Steam\steamapps\common\Resonite\`
+2. Add `ResoniteModLoader` as a reference either with a PackageReference or to your local install of 'ResoniteModLoader.dll'
+3. Optionally add a reference for HarmonyLib (`0Harmony.dll`)
+4. Add references to Resonite libraries as needed from the Resonite install folder `C:\Program Files (x86)\Steam\steamapps\common\Resonite\`
 
 Most likely you will want to add references to FrooxEngine and Elements.Core
 ```xml
+<PackageReference Include="ResoniteModLoader" Version="5.0.1" />
+<PackageReference Include="Lib.Harmony" Version="2.4.2" />
 <Reference Include="FrooxEngine">
 	<HintPath>$(ResonitePath)FrooxEngine.dll</HintPath>
+	<Private>False</Private>
+</Reference>
+<Reference Include="Elements.Core">
+	<HintPath>$(ResonitePath)Elements.Core.dll</HintPath>
 	<Private>False</Private>
 </Reference>
 ```
