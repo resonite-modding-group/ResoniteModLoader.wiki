@@ -16,7 +16,7 @@ Grab the .NET 10.0 SDK from here https://dotnet.microsoft.com/en-us/download, th
 3. Optionally add a reference for HarmonyLib (`0Harmony.dll`)
 4. Add references to Resonite libraries as needed from the Resonite install folder `C:\Program Files (x86)\Steam\steamapps\common\Resonite\`
 
-Most likely you will want to add references to FrooxEngine and Elements.Core
+Most likely, you will also want to add references to FrooxEngine and Elements.Core
 ```xml
 <PackageReference Include="ResoniteModLoader" Version="5.0.1" />
 <PackageReference Include="Lib.Harmony" Version="2.4.2" />
