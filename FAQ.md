@@ -1,6 +1,6 @@
 ## Something is broken! Where can I get help?
 
-Please take a look at our [[troubleshooting page|Troubleshooting]] or make a post in our discord support channels `#help-and-support` including logs and a description of what is going on.
+Please take a look at our [[troubleshooting page|Troubleshooting]] or make a post in our discord support channels `#help-and-support` including [logs](https://wiki.resonite.com/Log_files) and a description of what is going on.
 
 ## Do you have a Discord server?
 
@@ -24,7 +24,7 @@ ResoniteModLoader is a Resonite Plugin that does a lot of the boilerplate necess
 
 ## Is using ResoniteModLoader allowed?
 
-Yes, so long as Resonite's Guidelines are followed.
+Yes, so long as Resonite's Guidelines are followed. [Resonite Policies], [Mod & Plugin Policy]
 
 ## Will people know I'm using mods?
 
@@ -49,6 +49,7 @@ If you aren't sure if you can trust a mod and you have some level of ability to 
 ## Where does ResoniteModLoader log to?
 
 The regular Resonite logs: `C:\Program Files (x86)\Steam\steamapps\common\Resonite\Logs`.
+https://wiki.resonite.com/Log_files
 
 ## Is ResoniteModLoader compatible with other mod loaders?
 
@@ -57,7 +58,7 @@ Yes, **however** other mod loaders may conflict with the LibHarmony that is prov
 ## Why are you using a custom mod loader for Resonite?
 
 1. Resonite Plugins are the officially supported means to extend functionality of the game, we can expect them to continue working with relatively little change, if any, to the modloader itself even through major engine changes, as example when Resonite's 'splittening' update occurred, the update required to the mod loader was relatively simple despite a large architectural change on Resonite's side.
-2. Using the plugin system, we can receive official support in resolving issues on the resonite side of things, including engine changes to improve the plugin system.
+2. Using the plugin system, we can receive official support in resolving issues on the Resonite side of things, including engine changes to improve the plugin system.
 3. Other mod loaders may do unnecessary additional steps to load mods while we already have an intended 'entry point' from the plugin system.
 4. Other mod loaders may be designed for specifically Unity games. While Resonite uses Unity for rendering, it isn't your typical Unity game, in fact the large majority of the game is not in unity at all.
 5. It allows us extra flexibility to change the modloader directly as we see fit instead of needing an additional layer on another modloader to change what it is doing.
@@ -93,6 +94,7 @@ No. ResoniteModLoader mods will not work if used as a Resonite plugin.
 
 <!--- Link References -->
 [LibHarmony]: https://github.com/pardeike/Harmony
-[Mod & Plugin Policy]: https://resonite.com/policies/index.html
+[Resonite Policies]: https://policies.resonite.com/
+[Mod & Plugin Policy]: https://policies.resonite.com/ModAndPlugin
 [Resonite Discord]: https://discord.gg/resonite
 [Resonite Modding Discord]: https://discord.gg/ZMRyQ8bryN
