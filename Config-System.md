@@ -40,11 +40,17 @@ public class ConfigurationExampleMod : ResoniteMod {
     [AutoRegisterConfigKey]
     private static readonly ModConfigurationKey<int> KEY_COUNT = new ModConfigurationKey<int>("count", "Example counter", internalAccessOnly: true); //Mod config for an int
 
+    [AutoRegisterConfigKey]
+    private static readonly ModConfigurationKey<bool> TOGGLE = new ModConfigurationKey<bool>("toggle", "Example boolean");
+
     private static ModConfiguration Config; //This holds your mods' ModConfiguration
 
     public override void OnEngineInit() {
         Config = GetConfiguration(); //Get the current ModConfiguration for this mod
+
         int countValue = default(int);
+
+        //Tries to get a value, returning <c>default</c> if the key is not found.
         if (Config.TryGetValue(KEY_COUNT, out countValue)) {
             int oldValue = countValue++;
             Msg($"Incrementing count from {oldValue} to {countValue}");
@@ -52,11 +58,21 @@ public class ConfigurationExampleMod : ResoniteMod {
             Msg($"Initializing count to {countValue}");
         }
 
+        //Get a value, throwing a KeyNotFoundException if the key is not found.
+        if (Config.GetValue(TOGGLE)) {
+            Msg("Toggle is true");
+        }
+
+        //Alternatively, you can also get and set the ModConfigurationKey with its `Value`
+        if (TOGGLE.Value)) {
+            Msg("Toggle is true");
+        }
+
         Config.Set(KEY_COUNT, countValue);
     }
 }
 ```
-This example uses language features from C# 10. To use it, you will need to update the `LangVersion` in the `.csproj` file that was created for your project. To do so, edit your project file and set `LangVersion` to `10.0` or later. Refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/configure-language-version#edit-the-project-file) for available versions.
+This example uses language features from C# 10. To use it, you will need to ensure the `LangVersion` in the `.csproj` file that was created for your project has `LangVersion` set to `10.0` or higher. Refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/configure-language-version#edit-the-project-file) for available versions.
 
 
 ## Defining a Configuration
@@ -64,7 +80,7 @@ This example uses language features from C# 10. To use it, you will need to upda
 To define a configuration simply have at least one `ModConfigurationKey<T>` where `T` is the type of config then add the `[AutoRegisterConfigKey]` attribute above the config.
 ```csharp
     [AutoRegisterConfigKey]
-    private static readonly ModConfigurationKey<bool> exampleOption = new ModConfigurationKey<bool>("exampleOption", "Enables the example option", () => true);
+    private static readonly ModConfigurationKey<bool> exampleOption = new("exampleOption", "Enables the example option", () => true);
 ```
 
 If you need more options, implement the optional `DefineConfiguration` method in your mod. Here's an example:
@@ -101,9 +117,9 @@ public ModConfigurationKey(string name, string description, Func<T> computeDefau
 
 ## Saving the Configuration
 
-Configurations should be saved to disk by calling the `ModConfiguration.Save()` method. If you don't call `ModConfiguration.Save()`, your changes will still be available in memory. This allows multiple changes to be batched before you write them all to disk at once. Saving to disk is a relatively expensive operation and should not be performed at high frequency.
+Configurations can be saved to disk by calling the `ModConfiguration.Save()` method. If you don't call `ModConfiguration.Save()`, your changes will still be available in memory. This allows multiple changes to be batched before you write them all to disk at once. Saving to disk is a relatively expensive operation and should not be performed at high frequency.
 
-ResoniteModLoader will automatically call `Save()` for you when the game is shutting down. This will not occur if Resonite crashes, so to avoid data loss you should manually call `Save()` when appropriate. If you'd like to opt out of this autosave-on-shutdown functionality, use the `ModConfigurationDefinitionBuilder` discussed in the [Defining a Configuration](#defining-a-configuration) section.
+ResoniteModLoader will automatically call `Save()` for each mod when the game is shutting down. This will not occur if Resonite crashes, you may manually call `Save()` when appropriate to avoid potentially losing config information. If you'd like to opt out of this autosave-on-shutdown functionality, use the `ModConfigurationDefinitionBuilder` discussed in the [Defining a Configuration](#defining-a-configuration) section.
 
 ## Getting the Configuration
 
