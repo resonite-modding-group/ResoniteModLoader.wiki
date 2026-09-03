@@ -18,7 +18,7 @@ Plugins are loaded by adding [launch arguments](https://wiki.resonite.com/Comman
 
 ResoniteModLoader is a Resonite Plugin that does a lot of the boilerplate necessary to get mods working in a reasonable way. In summary, it:
 
-1. Initializes slightly earlier than a normal plugin
+1. Initializes earlier than a normal plugin
 2. Doesn't add to the datamodel (Outside of userspace) and doesn't run mods through that process so that your client will still remain compatible with vanilla users.
 3. Loads mod .dll files and calls their `OnEngineInit()` function so the mods can begin executing
 
@@ -38,7 +38,7 @@ Yes, so long as Resonite's Guidelines are followed. [Resonite Policies], [Mod & 
 
 Mods are not sandboxed in any way. In other words, they run with the same level of privilege as Resonite itself. A poorly written mod could cause performance or stability issues. A maliciously designed mod could give a malicious actor a dangerous level of control over your computer. **Make sure you only use mods from sources you trust.**
 
-The [mod manifest](https://github.com/resonite-modding-group/resonite-mod-manifest) contains mods that have been manually audited by de-compilation to ensure that they are not malicious or obviously evil. While this process isn't 100% foolproof, the mods on this list are significantly more trustworthy than an unvetted DLL. This also helps set a baseline on what to expect a mod to do and not do as all entries follow the [submission guidlines](https://github.com/resonite-modding-group/resonite-mod-manifest/wiki/Submission-Guidelines). Tools like [Resolute](https://github.com/Gawdl3y/Resolute) pull from this source to provide safe updates to your mods.
+The [mod manifest](https://github.com/resonite-modding-group/resonite-mod-manifest) contains mods that have been manually audited by de-compilation to ensure that they are not malicious or obviously evil. While this process isn't 100% foolproof, the mods on this list are significantly more trustworthy than an unvetted DLL. This also helps set a baseline on what to expect a mod to do and not do as all entries follow the [submission guidlines](https://github.com/resonite-modding-group/resonite-mod-manifest/wiki/Submission-Guidelines). Tools like [Resolute](https://github.com/Gawdl3y/Resolute) or [Rodger (CLI)](codeberg.org/Raidriar/Rodger) pull from this source to provide safe updates to your mods.
 
 If you aren't sure if you can trust a mod and you have some level of ability to read code, you can look at its source code. If the source code is unavailable or you suspect it may differ from the contents of the .dll file, you can inspect the mod with a [C# decompiler](https://www.google.com/search?q=c%23+decompiler). Things to be particularly wary of include:
 
@@ -74,13 +74,13 @@ If you are trying to make a new Component or ProtoFlux node, you should use a pl
 If you are trying to modify Resonite's existing behavior without adding any new components and while maintaining compatibility with all users, ResoniteModLoader offers the following:
 
 - [LibHarmony] is a dependency of ResoniteModLoader, so as a mod developer you don't need to worry about making sure it's installed
-- Resonite Plugins normally 'break' multiplayer compatibility. The ResoniteModLoader plugin does not add to the data models to remain compatible.
-- Resonite Plugins can normally execute when Local Home loads at the earliest. ResoniteModLoader begins executing significantly earlier, giving you more room to alter Resonite's behavior before it finishes initializing.
-- Steam has a relatively small character limit on launch options, and every Resonite plugin you install pushes you closer to that limit. Having more than a handful plugins will therefore prevent you from using Steam to launch the game, and mods using ResoniteModLoader are unaffected by this issue as you only need one launch option.
+- Resonite Plugins can 'break' multiplayer compatibility. ResoniteModLoader does not add to the data model to remain compatible with vanilla players.
+- Resonite Plugins can normally execute around when the Local Home loads at the earliest. ResoniteModLoader begins executing significantly earlier, giving you more room to alter Resonite's behavior before it finishes initializing.
+- Steam has a relatively small character limit on launch options, and every Resonite plugin you install pushes you closer to that limit. Having more than a handful plugins will start to make it harder to use Steam to launch the game, mods using ResoniteModLoader are unaffected by this as you only need the one launch option.
 
 ## Can mods depend on other mods?
 
-Yes. All mod assemblies are loaded before any mod hooks are called, so no special setup is needed if your mod provides public methods.
+Yes. All mod assemblies are loaded before any mod hooks are called, so no special setup is needed if your mod provides public methods. Harmony patches can also be ordered before or after patches in another mod are applied if specific ordering is needed.
 
 Mod hooks are called alphabetically by the mod filename, so you can purposefully alter your filename (`0_mod.dll`) to make sure your hooks run first. Please only do this after trying other avenues of resolving mod dependencies.
 
