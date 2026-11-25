@@ -211,7 +211,7 @@ Example error:
 Error   CS8773  Feature 'file-scoped namespace' is not available in C# 7.3. Please use language version 10.0 or greater.
 ```
 
-### Reference invalid or unsupported in ExampleMod
+### Reference invalid or unsupported
 When using the [ExampleMod](https://github.com/resonite-modding-group/ExampleMod) Project, you may get an error `The reference is invalid or unsupported` when trying to add a reference to ResoniteModLoader, Harmony, or FrooxEngine. This occurs because the your project already has references setup for these files, if you are using the ExampleMod, you'll need to update those in the csproj.
 
 ![9ec2e5700c](https://github.com/user-attachments/assets/100e640a-e55a-4f38-b9c5-a00177c6e726)
