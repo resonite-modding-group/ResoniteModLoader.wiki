@@ -182,7 +182,11 @@ Error messages for something that may cause breakage or lack of function entirel
 Error("an error log");
 ```
 
-When running the modloader in debug mode, `Debug("Message")` can also be used for more verbose messages to assist in diagnosing issues in a mod. These will be ignored and not write to the log otherwise
+While the modloader is in debug mode, `Debug` outputs more verbose messages that are ignored during normal usage. For 'expensive' log messages use `DebugFunc` to avoid evaluating them unless in debug mode.
+```cs
+Debug("Message");
+DebugFunc(() => $"Gathering: {ExpensiveFunction()}");
+``` 
 
 All log types will create messages that look similar to this one for easy identification within the log file
 ```log
