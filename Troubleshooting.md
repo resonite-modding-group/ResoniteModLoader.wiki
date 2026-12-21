@@ -14,7 +14,7 @@ Checking your mods and modloader for updates before launching the game will help
 
 ### Ensure the issue occurs only while using mods
 First thing to check is that the issue you are experiencing is caused by mods in the first place, make sure to try running the game without mods loaded and with the mod loader disabled.
-1. In steam, remove the ResoniteModLoader launch arg `-LoadAssembly Libraries/ResoniteModLoader.dll` temporarily so that Resonite doesn't try to load the mod loader at all. If you run the game via shortcuts, make sure those don't include the launch arg as well.
+1. In steam, remove the ResoniteModLoader launch argument `-LoadAssembly Libraries/ResoniteModLoader.dll` temporarily so that Resonite doesn't try to load the mod loader at all. If you run the game via shortcuts, make sure those don't include the launch argument as well.
 2. Launch the game. If it works now, great! We can dig into the modding side knowing the base game is working.
 3. If the issue still persists, double-check your latest log file and confirm that ResoniteModLoader isn't present and being loaded.
 4. Next would be best to verify your game files on steam. Right-click the game > Properties > Installed Files > Verify integrity of game files.
@@ -33,7 +33,7 @@ Alternatively check in your log files for
 ```
 which confirms that your launch arguments are telling resonite to load the mod loader correctly. If you do not see this line then you are not passing the `-LoadAssembly Libraries/ResoniteModLoader.dll` argument to Resonite correctly. 
 
-If you are running the game with a script or shortcut, confirm that it is present. If running directly in steam, double-check the launch options. A common mistake is mistyping the name or adding another launch arg after it without a space between like this example where `-Invisible` was added after the rest but is missing a space so the game sees LoadAssembly and a longer file name that it can't find.
+If you are running the game with a script or shortcut, confirm that it is present. If running directly in steam, double-check the launch options. A common mistake is mistyping the name or adding another launch argument after it without a space between like this example where `-Invisible` was added after the rest but is missing a space so the game sees LoadAssembly and a longer file name that it can't find.
 ```log
 -DoNotAutoLoadHome -screen-fullscreen 1 -DataPath "V:\Resonite" -CachePath "V:\Resonite" -LoadAssembly Libraries/ResoniteModLoader.dll-Invisible
 ```
